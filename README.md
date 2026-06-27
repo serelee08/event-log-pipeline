@@ -152,6 +152,8 @@ CREATE TABLE events (
 | `mysql-service.yaml` | DB에 고정된 내부 주소(`mysql`) 부여 | 파드 IP는 바뀌므로, 생성기가 안정적으로 접근할 DNS 이름이 필요 |
 | `event-generator-job.yaml` | 이벤트 생성기를 1회 실행 | 생성기는 한 번 돌고 끝나므로 **Deployment가 아니라 Job**이 맞음. Deployment로 두면 끝없이 재시작됨 |
 
+> **솔직한 한계 명시:** 쿠버네티스는 실제 클러스터에 배포·운영해 본 경험은 없습니다. 이번 과제에서는 manifest를 직접 작성하며 각 리소스(Deployment / Service / Job)의 역할과 선택 이유를 이해하는 데 초점을 맞췄습니다. 실제 클러스터 운영은 입사 후 더 깊게 학습하고 싶은 영역입니다.
+
 ---
 
 ## 3. 구현하면서 고민한 점
