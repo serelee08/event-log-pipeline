@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: event-generator
+spec:
+  # A Job (not a Deployment) because the generator runs once to completion
+  # and exits. A Deployment would keep restarting it forever, which is wrong
+  # for a batch task.
+  backoffLimit: 3                 # retry up to 3 times if it fails (e.g. DB not ready yet)
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: event-generator
+          image: event-log-pipeline:latest   # the image built from this repo's Dockerfile
+          env:
+            - name: DB_HOST
+              value: mysql        # matches the Service name above
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_USER
+              value: appuser
+            - name: DB_PASSWORD
+              value: apppass
+            - name: DB_NAME
+              value: events_db
+            - name: EVENT_COUNT
+              value: "1000"
